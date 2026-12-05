@@ -152,36 +152,55 @@ function initStoryPage() {
     } else {
         applyLevelStyle(storyTextEl, levelKey);
         storyTextEl.hidden = false;
-        loadStoryText(story.text, storyTextEl, errorEl);
+        loadStoryText(storyId, story.text, storyTextEl, errorEl);
     }
 }
 
-async function loadStoryText(textPath, container, errorEl) {
+function renderStoryText(rawText, container) {
+    const metadataPrefixes = [
+        "Proiecte surori",
+        "Poveste publicată",
+        "Anecdotă tipărită",
+        "Publicat pentru",
+    ];
+
+    const paragraphs = rawText
+        .split(/\r?\n/)
+        .slice(2)
+        .map((line) => line.trim())
+        .filter((line) => line && !metadataPrefixes.some((prefix) => line.startsWith(prefix)));
+
+    container.innerHTML = "";
+    paragraphs.forEach((paragraph) => {
+        const p = document.createElement("p");
+        p.textContent = paragraph;
+        container.appendChild(p);
+    });
+}
+
+async function loadStoryText(storyId, textPath, container, errorEl) {
+    const bundledTexts = window.STORY_TEXTS || {};
+    const fallbackText = bundledTexts[storyId];
+
+    if (window.location.protocol === "file:" && fallbackText) {
+        errorEl.hidden = true;
+        renderStoryText(fallbackText, container);
+        return;
+    }
+
     try {
         const response = await fetch(textPath);
         if (!response.ok) throw new Error("Nu s-a putut încărca textul.");
 
         const rawText = await response.text();
-        const metadataPrefixes = [
-            "Proiecte surori",
-            "Poveste publicată",
-            "Anecdotă tipărită",
-            "Publicat pentru",
-        ];
-
-        const paragraphs = rawText
-            .split(/\r?\n/)
-            .slice(2)
-            .map((line) => line.trim())
-            .filter((line) => line && !metadataPrefixes.some((prefix) => line.startsWith(prefix)));
-
-        container.innerHTML = "";
-        paragraphs.forEach((paragraph) => {
-            const p = document.createElement("p");
-            p.textContent = paragraph;
-            container.appendChild(p);
-        });
+        errorEl.hidden = true;
+        renderStoryText(rawText, container);
     } catch {
+        if (fallbackText) {
+            errorEl.hidden = true;
+            renderStoryText(fallbackText, container);
+            return;
+        }
         errorEl.textContent = "Nu am putut încărca textul poveștii. Pornește proiectul printr-un server local (ex. Live Server).";
         errorEl.hidden = false;
     }
