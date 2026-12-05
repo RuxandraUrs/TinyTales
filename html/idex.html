@@ -10,8 +10,6 @@
   <link rel="stylesheet" href="../css/style.css">
 </head>
 
-<script src="../js/app.js"></script>
-
 <body>
   <main class="page-shell">
     <section class="hero" aria-labelledby="page-title">
@@ -36,7 +34,7 @@
             <option value="capra-cu-trei-iezi">Capra cu trei iezi</option>
             <option value="punguta-cu-doi-bani">Punguța cu doi bani</option>
             <option value="ursul-pacalit-de-vulpe">Ursul păcălit de vulpe</option>
-            <option value="prasilea">Prâslea cel voinic și merele de aur</option>
+            <option value="praslea">Prâslea cel voinic și merele de aur</option>
           </select>
         </div>
 
@@ -62,10 +60,13 @@
         </div>
       </div>
 
-      <button class="start-button" type="button">Începe povestea <span aria-hidden="true">→</span></button>
+      <button id="start-story-btn" class="start-button" type="button">Începe povestea <span aria-hidden="true">→</span></button>
+      <p id="picker-error" class="picker-error" role="alert" hidden></p>
       <a class="contact-link" href="postcard.html?mode=contact">Contactează-ne</a>
     </section>
   </main>
+
+  <script src="../js/app.js"></script>
 </body>
 
 </html>

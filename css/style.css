@@ -426,3 +426,229 @@ input:disabled,
     align-items: center;
   }
 }
+
+.picker-error,
+.story-error {
+  margin: 16px 0 0;
+  color: #b43c2f;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.story-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.story-title {
+  margin: 0 0 10px;
+  font-size: 52px;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+
+.story-author {
+  margin: 0;
+  color: #71695d;
+  font-size: 18px;
+}
+
+.story-card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px;
+  background: #fffdf9;
+  border: 1px solid #ded7cb;
+  border-radius: 28px;
+  box-shadow: 0 18px 50px rgba(80, 57, 34, 0.1);
+}
+
+.story-cover {
+  max-width: 460px;
+  margin: 0 auto 32px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  background: #f0ebe1;
+}
+
+.story-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-audio-wrap {
+  padding: 24px;
+  text-align: center;
+  background: #f9f6f0;
+  border: 1px solid #ded7cb;
+  border-radius: 18px;
+}
+
+.story-audio-hint {
+  margin: 0 0 16px;
+  color: #71695d;
+  font-size: 16px;
+}
+
+.story-audio-wrap audio {
+  width: 100%;
+  max-width: 560px;
+}
+
+.story-text {
+  max-width: 68ch;
+  margin: 0 auto;
+  color: #29251f;
+}
+
+.story-text p {
+  margin: 0 0 1.15em;
+}
+
+.story-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Stiluri automate pe niveluri (Desktop: > 1024px) */
+.story-text.level-0 {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 26px;
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+  word-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.story-text.level-0 p {
+  margin-bottom: 1.4em;
+}
+
+.story-text.level-I {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1.95;
+  letter-spacing: 0.05em;
+  word-spacing: 0.16em;
+}
+
+.story-text.level-I p {
+  margin-bottom: 1.3em;
+}
+
+.story-text.level-II {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 21px;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  word-spacing: 0.1em;
+}
+
+.story-text.level-III {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.story-text.level-IV {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+.story-text.level-IV p {
+  margin-bottom: 0.95em;
+}
+
+.story-footer {
+  margin-top: 36px;
+  text-align: center;
+}
+
+.story-finish-btn {
+  display: inline-block;
+  margin-top: 0;
+  text-decoration: none;
+}
+
+/* Adaptare pentru tabletă */
+@media (max-width: 1024px) {
+  .story-title {
+    font-size: 44px;
+  }
+
+  .story-card {
+    padding: 36px 28px;
+  }
+
+  .story-text.level-0 {
+    font-size: 22px;
+    line-height: 2;
+    letter-spacing: 0.06em;
+    word-spacing: 0.2em;
+  }
+
+  .story-text.level-I {
+    font-size: 21px;
+    line-height: 1.85;
+  }
+
+  .story-text.level-II {
+    font-size: 19px;
+  }
+
+  .story-text.level-III {
+    font-size: 18px;
+  }
+
+  .story-text.level-IV {
+    font-size: 16.5px;
+  }
+}
+
+/* Adaptare pentru mobil */
+@media (max-width: 600px) {
+  .story-title {
+    font-size: 34px;
+    letter-spacing: -1px;
+  }
+
+  .story-card {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .story-text.level-0 {
+    font-size: 18px;
+    line-height: 1.9;
+    letter-spacing: 0.05em;
+    word-spacing: 0.14em;
+  }
+
+  .story-text.level-I {
+    font-size: 18px;
+    line-height: 1.8;
+    letter-spacing: 0.03em;
+    word-spacing: 0.1em;
+  }
+
+  .story-text.level-II {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .story-text.level-III {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .story-text.level-IV {
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+}
