@@ -21,7 +21,11 @@
 
     <section class="story-card" aria-labelledby="story-title">
       <div class="story-cover">
-        <img id="story-image" src="../assets/img/books.jpg" alt="Ilustrație poveste">
+        <picture>
+          <source media="(max-width: 600px)" srcset="../assets/img/phoneimg.jpg">
+          <source media="(max-width: 1024px)" srcset="../assets/img/tablet%20img.jpg">
+          <img id="story-image" src="../assets/img/books.jpg" alt="Ilustrație poveste">
+        </picture>
       </div>
 
       <p id="story-error" class="story-error" role="alert" hidden></p>
