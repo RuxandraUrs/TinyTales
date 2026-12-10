@@ -486,6 +486,70 @@ input:disabled,
   object-fit: cover;
 }
 
+.story-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 460px;
+  margin: 0 auto 28px;
+  padding: 16px 20px;
+  background: #f9f6f0;
+  border: 1px solid #ded7cb;
+  border-radius: 18px;
+}
+
+.story-settings[hidden] {
+  display: none;
+}
+
+.story-settings__label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.volume-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.volume-btn {
+  padding: 10px 16px;
+  color: #173c50;
+  background: #8fc9e8;
+  border: 1px solid #7ab9dc;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.volume-btn:hover {
+  background: #a9d8ed;
+}
+
+.volume-btn:focus-visible {
+  outline: 3px solid rgba(79, 151, 189, 0.35);
+  outline-offset: 3px;
+}
+
+.volume-value {
+  min-width: 48px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+  color: #29251f;
+}
+
+.volume-buttons:has(.setting-disabled) .volume-value {
+  color: #9b9488;
+  opacity: 0.6;
+}
+
 .story-audio-wrap {
   padding: 24px;
   text-align: center;
@@ -645,6 +709,11 @@ input:disabled,
 
   .story-cover img {
     height: auto;
+  }
+
+  .story-settings {
+    flex-direction: column;
+    padding: 14px 16px;
   }
 
   .story-text.level-0 {

@@ -126,6 +126,7 @@ function initStoryPage() {
     const audioEl = document.getElementById("story-audio");
     const errorEl = document.getElementById("story-error");
     const finishLink = document.getElementById("finish-story-link");
+    const settingsPanel = document.getElementById("story-settings");
 
     if (!story || !level || (format !== "scris" && format !== "audio")) {
         titleEl.textContent = "Povestea nu a fost selectată";
@@ -143,6 +144,11 @@ function initStoryPage() {
     imageEl.alt = `Ilustrație ${story.title}`;
     finishLink.href = `postcard.html?story=${encodeURIComponent(storyId)}`;
 
+    if (settingsPanel) {
+        settingsPanel.hidden = false;
+    }
+    initVolumeControls(audioEl);
+
     localStorage.setItem("tinyTalesMode", format);
     updateSettingsState(format);
 
@@ -153,6 +159,49 @@ function initStoryPage() {
         applyLevelStyle(storyTextEl, levelKey);
         storyTextEl.hidden = false;
         loadStoryText(storyId, story.text, storyTextEl, errorEl);
+    }
+}
+
+function initVolumeControls(audioEl) {
+    const volumeDownBtn = document.getElementById("volume-down");
+    const volumeUpBtn = document.getElementById("volume-up");
+    const volumeValueEl = document.getElementById("volume-value");
+
+    const updateVolumeDisplay = () => {
+        if (!volumeValueEl || !audioEl) return;
+        const percent = audioEl.muted ? 0 : Math.round(audioEl.volume * 100);
+        volumeValueEl.textContent = `${percent}%`;
+    };
+
+    if (audioEl) {
+        audioEl.addEventListener("volumechange", updateVolumeDisplay);
+        updateVolumeDisplay();
+    }
+
+    if (volumeDownBtn && audioEl) {
+        volumeDownBtn.addEventListener("click", () => {
+            if (audioEl.muted) {
+                audioEl.volume = 0;
+                updateVolumeDisplay();
+                return;
+            }
+            const nextVolume = Math.round(Math.max(0, audioEl.volume - 0.1) * 10) / 10;
+            audioEl.volume = nextVolume;
+            if (nextVolume === 0) {
+                audioEl.muted = true;
+            }
+            updateVolumeDisplay();
+        });
+    }
+
+    if (volumeUpBtn && audioEl) {
+        volumeUpBtn.addEventListener("click", () => {
+            const baseVolume = audioEl.muted ? 0 : audioEl.volume;
+            audioEl.muted = false;
+            const nextVolume = Math.round(Math.min(1, baseVolume + 0.1) * 10) / 10;
+            audioEl.volume = nextVolume;
+            updateVolumeDisplay();
+        });
     }
 }
 

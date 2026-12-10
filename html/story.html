@@ -30,6 +30,19 @@
 
       <p id="story-error" class="story-error" role="alert" hidden></p>
 
+      <section id="story-settings" class="story-settings" aria-label="Control volum audio" hidden>
+        <span class="story-settings__label">Volum audio</span>
+        <div class="volume-buttons">
+          <button id="volume-down" class="volume-btn volume-control" type="button" aria-label="Scade volumul">
+            − Volum
+          </button>
+          <span id="volume-value" class="volume-value" aria-live="polite">100%</span>
+          <button id="volume-up" class="volume-btn volume-control" type="button" aria-label="Crește volumul">
+            + Volum
+          </button>
+        </div>
+      </section>
+
       <div id="story-audio-wrap" class="story-audio-wrap" hidden>
         <p class="story-audio-hint">Apasă butonul de redare pentru a asculta povestea:</p>
         <audio id="story-audio" controls preload="metadata"></audio>
