@@ -1,3 +1,3 @@
 # TinyTales
 
-Tiny Tales este o platformă educațională interactivă dedicată elevilor din ciclul primar. Proiectul își propune să încurajeze lectura printr-o interfață prietenoasă, adaptată nivelului de dezvoltare al fiecărui copil.
+Tiny Tales is an interactive educational platform dedicated to primary school students. The project aims to encourage reading through a friendly interface tailored to each child's grade and developmental level.

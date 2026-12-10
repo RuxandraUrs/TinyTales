@@ -583,7 +583,7 @@ input:disabled,
   margin-bottom: 0;
 }
 
-/* Stiluri automate pe niveluri (Desktop: > 1024px) */
+/* Automatic grade-level styles (Desktop: > 1024px) */
 .story-text.level-0 {
   font-family: Verdana, Arial, sans-serif;
   font-size: 26px;
@@ -646,7 +646,7 @@ input:disabled,
   text-decoration: none;
 }
 
-/* Adaptare pentru tabletă */
+/* Tablet adaptation */
 @media (max-width: 1024px) {
   .story-title {
     font-size: 44px;
@@ -690,7 +690,7 @@ input:disabled,
   }
 }
 
-/* Adaptare pentru mobil */
+/* Mobile adaptation */
 @media (max-width: 600px) {
   .story-title {
     font-size: 34px;

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tiny Tales - Citește sau ascultă povestea aleasă.">
-  <title>Tiny Tales | Poveste</title>
+  <meta name="description" content="Tiny Tales - Read or listen to your chosen story.">
+  <title>Tiny Tales | Story</title>
   <link rel="icon" type="image/png" href="../assets/img/icon.png">
   <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -13,9 +13,9 @@
 <body>
   <main class="page-shell">
     <header class="story-header">
-      <a class="back-link" href="idex.html">← Înapoi la povești</a>
+      <a class="back-link" href="idex.html">← Back to stories</a>
       <p id="story-meta" class="eyebrow"></p>
-      <h1 id="story-title" class="story-title">Se încarcă povestea...</h1>
+      <h1 id="story-title" class="story-title">Loading story...</h1>
       <p id="story-author" class="story-author"></p>
     </header>
 
@@ -24,27 +24,27 @@
         <picture>
           <source media="(max-width: 600px)" srcset="../assets/img/phoneimg.jpg">
           <source media="(max-width: 1024px)" srcset="../assets/img/tablet%20img.jpg">
-          <img id="story-image" src="../assets/img/books.jpg" alt="Ilustrație poveste">
+          <img id="story-image" src="../assets/img/books.jpg" alt="Story illustration">
         </picture>
       </div>
 
       <p id="story-error" class="story-error" role="alert" hidden></p>
 
-      <section id="story-settings" class="story-settings" aria-label="Control volum audio" hidden>
-        <span class="story-settings__label">Volum audio</span>
+      <section id="story-settings" class="story-settings" aria-label="Audio volume controls" hidden>
+        <span class="story-settings__label">Audio volume</span>
         <div class="volume-buttons">
-          <button id="volume-down" class="volume-btn volume-control" type="button" aria-label="Scade volumul">
-            − Volum
+          <button id="volume-down" class="volume-btn volume-control" type="button" aria-label="Decrease volume">
+            − Volume
           </button>
           <span id="volume-value" class="volume-value" aria-live="polite">100%</span>
-          <button id="volume-up" class="volume-btn volume-control" type="button" aria-label="Crește volumul">
-            + Volum
+          <button id="volume-up" class="volume-btn volume-control" type="button" aria-label="Increase volume">
+            + Volume
           </button>
         </div>
       </section>
 
       <div id="story-audio-wrap" class="story-audio-wrap" hidden>
-        <p class="story-audio-hint">Apasă butonul de redare pentru a asculta povestea:</p>
+        <p class="story-audio-hint">Press the play button to listen to the story:</p>
         <audio id="story-audio" controls preload="metadata"></audio>
       </div>
 
@@ -52,7 +52,7 @@
 
       <div class="story-footer">
         <a id="finish-story-link" class="start-button story-finish-btn" href="postcard.html">
-          Am terminat povestea <span aria-hidden="true">→</span>
+          I finished the story <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>

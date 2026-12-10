@@ -1,35 +1,34 @@
-
 const STORIES = {
     "capra-cu-trei-iezi": {
-        title: "Capra cu trei iezi",
+        title: "The Goat and Her Three Kids",
         author: "Ion Creangă",
         img: "../assets/img/3iezi.jpg",
         text: "../assets/text/capra_cu_3_iezi.txt",
         audio: "../assets/audio/Ion_Creanga-Capra_cu_trei_iezi.mp3",
     },
     "punguta-cu-doi-bani": {
-        title: "Punguța cu doi bani",
+        title: "The Purse with Two Coins",
         author: "Ion Creangă",
         img: "../assets/img/2bani.jpg",
         text: "../assets/text/punguta_cu_2_bani.txt",
         audio: "../assets/audio/Ion_Creanga-Punguta_cu_doi_bani.mp3",
     },
     "ursul-pacalit-de-vulpe": {
-        title: "Ursul păcălit de vulpe",
+        title: "The Bear Tricked by the Fox",
         author: "Ion Creangă",
         img: "../assets/img/ursulvulpea.jpg",
         text: "../assets/text/ursul_pacalit_de_vulpe.txt",
         audio: "../assets/audio/Ion_Creanga-Ursul_pacalit_de_vulpe.mp3",
     },
     praslea: {
-        title: "Prâslea cel voinic și merele de aur",
+        title: "Prâslea the Brave and the Golden Apples",
         author: "Petre Ispirescu",
         img: "../assets/img/praslea.jpg",
         text: "../assets/text/praslea.txt",
         audio: "../assets/audio/Petre-Ispirescu-praslea-mere-aur.mp3",
     },
     "sarea-in-bucate": {
-        title: "Sarea în bucate",
+        title: "Salt in Food",
         author: "Petre Ispirescu",
         img: "../assets/img/sarea.jpg",
         text: "../assets/text/sarea_in_bucate.txt",
@@ -38,11 +37,11 @@ const STORIES = {
 };
 
 const LEVELS = {
-    "0": { label: "Clasa pregătitoare (0)", className: "level-0" },
-    I: { label: "Clasa I", className: "level-I" },
-    II: { label: "Clasa a II-a", className: "level-II" },
-    III: { label: "Clasa a III-a", className: "level-III" },
-    IV: { label: "Clasa a IV-a", className: "level-IV" },
+    "0": { label: "Preparatory Grade (0)", className: "level-0" },
+    I: { label: "Grade I", className: "level-I" },
+    II: { label: "Grade II", className: "level-II" },
+    III: { label: "Grade III", className: "level-III" },
+    IV: { label: "Grade IV", className: "level-IV" },
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -59,6 +58,10 @@ function normalizeStoryId(storyId) {
 function normalizeLevel(level) {
     const map = { "0": "0", "1": "I", "2": "II", "3": "III", "4": "IV" };
     return map[level] || level;
+}
+
+function normalizeFormat(format) {
+    return format === "scris" ? "written" : format;
 }
 
 function initHomeRouting() {
@@ -81,11 +84,11 @@ function initHomeRouting() {
     startBtn.addEventListener("click", () => {
         const story = normalizeStoryId(storySelect.value);
         const level = normalizeLevel(levelSelect.value);
-        const format = formatSelect.value;
+        const format = normalizeFormat(formatSelect.value);
 
         if (!story || !level || !format) {
             if (errorEl) {
-                errorEl.textContent = "Te rog alege povestea, nivelul și modul de redare.";
+                errorEl.textContent = "Please choose a story, a grade level, and a playback mode.";
                 errorEl.hidden = false;
             }
             return;
@@ -113,7 +116,7 @@ function initStoryPage() {
     const params = new URLSearchParams(window.location.search);
     const storyId = normalizeStoryId(params.get("story"));
     const levelKey = normalizeLevel(params.get("level"));
-    const format = params.get("format");
+    const format = normalizeFormat(params.get("format"));
 
     const story = STORIES[storyId];
     const level = LEVELS[levelKey];
@@ -128,9 +131,9 @@ function initStoryPage() {
     const finishLink = document.getElementById("finish-story-link");
     const settingsPanel = document.getElementById("story-settings");
 
-    if (!story || !level || (format !== "scris" && format !== "audio")) {
-        titleEl.textContent = "Povestea nu a fost selectată";
-        errorEl.textContent = "Întoarce-te la pagina principală și alege povestea, nivelul și modul de redare.";
+    if (!story || !level || (format !== "written" && format !== "audio")) {
+        titleEl.textContent = "No story selected";
+        errorEl.textContent = "Go back to the home page and choose a story, grade level, and playback mode.";
         errorEl.hidden = false;
         finishLink.hidden = true;
         return;
@@ -138,10 +141,10 @@ function initStoryPage() {
 
     document.title = `Tiny Tales | ${story.title}`;
     titleEl.textContent = story.title;
-    authorEl.textContent = `de ${story.author}`;
-    metaEl.textContent = `${level.label} • Mod ${format === "audio" ? "audio" : "scris"}`;
+    authorEl.textContent = `by ${story.author}`;
+    metaEl.textContent = `${level.label} • ${format === "audio" ? "Audio" : "Written"} mode`;
     imageEl.src = story.img;
-    imageEl.alt = `Ilustrație ${story.title}`;
+    imageEl.alt = `Illustration for ${story.title}`;
     finishLink.href = `postcard.html?story=${encodeURIComponent(storyId)}`;
 
     if (settingsPanel) {
@@ -211,6 +214,8 @@ function renderStoryText(rawText, container) {
         "Poveste publicată",
         "Anecdotă tipărită",
         "Publicat pentru",
+        "Sister projects",
+        "First published",
     ];
 
     const paragraphs = rawText
@@ -239,7 +244,7 @@ async function loadStoryText(storyId, textPath, container, errorEl) {
 
     try {
         const response = await fetch(textPath);
-        if (!response.ok) throw new Error("Nu s-a putut încărca textul.");
+        if (!response.ok) throw new Error("Could not load story text.");
 
         const rawText = await response.text();
         errorEl.hidden = true;
@@ -250,12 +255,10 @@ async function loadStoryText(storyId, textPath, container, errorEl) {
             renderStoryText(fallbackText, container);
             return;
         }
-        errorEl.textContent = "Nu am putut încărca textul poveștii. Pornește proiectul printr-un server local (ex. Live Server).";
+        errorEl.textContent = "Could not load the story text. Start the project using a local server (e.g., Live Server).";
         errorEl.hidden = false;
     }
 }
-
-
 
 function initPostcardPage() {
     const form = document.getElementById("postcard-form");
@@ -280,47 +283,44 @@ function initPostcardPage() {
     const successText = document.getElementById("success-text");
     const closeModalBtn = document.getElementById("close-modal");
 
-
     const storyData = {
-        "capra-cu-trei-iezi": { name: "Capra și cei trei iezi", img: "../assets/img/3iezi.jpg" },
-        "punguta-cu-doi-bani": { name: "Cocoșul din Punguța cu doi bani", img: "../assets/img/2bani.jpg" },
-        "ursul-pacalit-de-vulpe": { name: "Ursul și Vulpea", img: "../assets/img/ursulvulpea.jpg" },
-        praslea: { name: "Prâslea cel Voinic", img: "../assets/img/praslea.jpg" },
+        "capra-cu-trei-iezi": { name: "The Goat and Her Three Kids", img: "../assets/img/3iezi.jpg" },
+        "punguta-cu-doi-bani": { name: "The Rooster from The Purse with Two Coins", img: "../assets/img/2bani.jpg" },
+        "ursul-pacalit-de-vulpe": { name: "The Bear and the Fox", img: "../assets/img/ursulvulpea.jpg" },
+        praslea: { name: "Prâslea the Brave", img: "../assets/img/praslea.jpg" },
     };
 
-
     if (isContactMode) {
-        document.title = "Tiny Tales | Contactează Biblioteca";
-        eyebrow.textContent = "Părerea ta contează";
-        title.textContent = "Scrie Bibliotecii Tiny Tales";
-        subtitle.textContent = "Recomandă-ne cărți noi, propune modificări sau trimite-ne o sugestie pentru platformă.";
-        selectLabel.textContent = "Despre ce vrei să ne scrii?";
-        childNameInput.placeholder = "Ex: Maria / Prof. Popescu";
-        messageLabel.textContent = "Mesajul tău pentru bibliotecă";
-        messageInput.placeholder = "Scrie aici cartea pe care o recomanzi sau modificarea propusă...";
-        submitBtn.innerHTML = 'Trimite scrisoarea <span aria-hidden="true">✉</span>';
-
+        document.title = "Tiny Tales | Contact the Library";
+        eyebrow.textContent = "Your opinion matters";
+        title.textContent = "Write to the Tiny Tales Library";
+        subtitle.textContent = "Recommend new books, suggest improvements, or send us feedback about the platform.";
+        selectLabel.textContent = "What would you like to write about?";
+        childNameInput.placeholder = "e.g. Mary / Prof. Smith";
+        messageLabel.textContent = "Your message for the library";
+        messageInput.placeholder = "Write here the book you recommend or the change you suggest...";
+        submitBtn.innerHTML = 'Send letter <span aria-hidden="true">✉</span>';
 
         characterSelect.innerHTML = `
-      <option value="Recomandare de carte">Recomandare de carte / poveste nouă</option>
-      <option value="Propunere de modificare">Propunere de modificare / îmbunătățire</option>
-      <option value="Problemă tehnică">Raportare problemă tehnică</option>
-      <option value="Alte sugestii">Alte sugestii pentru bibliotecă</option>
+      <option value="Book recommendation">Book / new story recommendation</option>
+      <option value="Suggested improvement">Change / improvement suggestion</option>
+      <option value="Technical issue">Report a technical issue</option>
+      <option value="Other suggestions">Other suggestions for the library</option>
     `;
 
         stampImage.src = "../assets/img/books.jpg";
-        stampImage.alt = "Biblioteca Tiny Tales";
-        recipientPreview.textContent = "Echipa Bibliotecii Tiny Tales";
+        stampImage.alt = "Tiny Tales Library";
+        recipientPreview.textContent = "Tiny Tales Library Team";
 
-        modalTitle.textContent = "Scrisoarea a ajuns la bibliotecă!";
-        closeModalBtn.textContent = "Trimite altă sugestie";
+        modalTitle.textContent = "Your letter reached the library!";
+        closeModalBtn.textContent = "Send another suggestion";
     } else {
         const requestedStory = normalizeStoryId(params.get("story"));
         if (requestedStory && storyData[requestedStory]) {
             characterSelect.value = requestedStory;
             const initial = storyData[requestedStory];
             stampImage.src = initial.img;
-            stampImage.alt = `Ilustrație ${initial.name}`;
+            stampImage.alt = `Illustration for ${initial.name}`;
             recipientPreview.textContent = initial.name;
         }
 
@@ -328,12 +328,11 @@ function initPostcardPage() {
             const selected = storyData[characterSelect.value];
             if (selected) {
                 stampImage.src = selected.img;
-                stampImage.alt = `Ilustrație ${selected.name}`;
+                stampImage.alt = `Illustration for ${selected.name}`;
                 recipientPreview.textContent = selected.name;
             }
         });
     }
-
 
     form.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -341,10 +340,10 @@ function initPostcardPage() {
 
         if (isContactMode) {
             const topic = characterSelect.value;
-            successText.textContent = `Mulțumim, ${senderName}! Mesajul tău (${topic}) a fost trimis către Biblioteca Tiny Tales.`;
+            successText.textContent = `Thank you, ${senderName}! Your message (${topic}) has been sent to the Tiny Tales Library.`;
         } else {
             const selected = storyData[characterSelect.value];
-            successText.textContent = `Bravo, ${senderName}! Scrisoarea ta a ajuns cu bine la ${selected.name}.`;
+            successText.textContent = `Great job, ${senderName}! Your letter has safely reached ${selected.name}.`;
         }
 
         modal.hidden = false;
@@ -367,7 +366,7 @@ function initSettingsButtonState() {
 
     if (formatSelect) {
         formatSelect.addEventListener("change", () => {
-            const mode = formatSelect.value;
+            const mode = normalizeFormat(formatSelect.value);
             localStorage.setItem("tinyTalesMode", mode);
             updateSettingsState(mode);
         });
@@ -375,7 +374,7 @@ function initSettingsButtonState() {
 
     const savedMode = localStorage.getItem("tinyTalesMode");
     if (savedMode) {
-        updateSettingsState(savedMode);
+        updateSettingsState(normalizeFormat(savedMode));
     }
 }
 
@@ -383,8 +382,9 @@ function updateSettingsState(mode) {
     const volumeControls = document.querySelectorAll(".volume-control, #volume-up, #volume-down");
     const fontControls = document.querySelectorAll(".font-control, #font-family, #font-size");
 
-    const isWrittenMode = mode === "scris";
-    const isAudioMode = mode === "audio";
+    const normalizedMode = normalizeFormat(mode);
+    const isWrittenMode = normalizedMode === "written";
+    const isAudioMode = normalizedMode === "audio";
 
     volumeControls.forEach((control) => {
         control.disabled = isWrittenMode;
